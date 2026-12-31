@@ -1,0 +1,1574 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="vitals">
+  <title>אורח חיים פעיל ובריא: נוי, כיתה י"א 5</title>
+  <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=Figtree:wght@400;600;700;800&family=Heebo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Vitals) */
+      --background: #ffffff;
+      --surface-container-low: #f1f7f8;
+      --surface-container: #e3f1f3;
+      --surface-container-high: #d5e9ec;
+
+      /* Text */
+      --on-surface: #1b2b33;
+      --on-surface-variant: #46585f;
+
+      /* Rules */
+      --outline: #7b9198;
+      --outline-variant: #d5e3e5;
+
+      /* Accents */
+      --primary: #0f7c8a;
+      --on-primary: #ffffff;
+      --primary-container: #e3f1f3;
+      --on-primary-container: #0a5560;
+      --secondary: #1d5e3a;
+      --tertiary: #2e7d4f;
+      --error: #b3261e;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #0f7c8a;
+      --data-2: #2e7d4f;
+      --data-3: #b86e00;
+      --data-4: #5c5fb0;
+      --data-context: #b8c7ca;
+
+      /* Fonts (Hebrew-first RTL + Vitals Latin pair) */
+      --font-headline: 'Heebo', 'Figtree', sans-serif;
+      --font-body: 'Assistant', 'Atkinson Hyperlegible', sans-serif;
+      --font-label: 'Heebo', 'Figtree', sans-serif;
+
+      /* Shape */
+      --rounded: 0.625rem;
+      --rounded-lg: 0.875rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --top-bar: 6px solid var(--primary);
+      --status-bar-width: 4px;
+      --card-border: 1px solid var(--outline-variant);
+      --card-lift: 0 1px 2px rgb(27 43 51 / 0.05), 0 6px 16px rgb(27 43 51 / 0.05);
+      --wash-soft: color-mix(in srgb, var(--tertiary) 12%, var(--background));
+      --chip-ok-bg: color-mix(in srgb, var(--tertiary) 14%, var(--background));
+      --chip-warn-bg: color-mix(in srgb, var(--data-3) 14%, var(--background));
+      --chip-alert-bg: color-mix(in srgb, var(--error) 10%, var(--background));
+
+      /* Shared semantic & focus tokens */
+      --positive: var(--tertiary);
+      --warning: var(--data-3);
+      --focus: var(--primary);
+
+      /* Narrative type scale */
+      --display-size: clamp(2.125rem, 1.35rem + 2.8vw, 3.35rem);
+      --headline-size: clamp(1.65rem, 1.15rem + 1.8vw, 2.35rem);
+      --subhead-size: clamp(1.15rem, 1.02rem + 0.5vw, 1.375rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --label-size: clamp(0.8125rem, 0.78rem + 0.15vw, 0.9rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 260ms;
+      --dur-long: 540ms;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button {
+      font-family: inherit;
+    }
+
+    /* Clean full-screen slide stage */
+    .deck {
+      position: relative;
+      width: 100%;
+      min-height: 100dvh;
+      border-top: var(--top-bar);
+      background: linear-gradient(180deg, var(--background) 0%, var(--surface-container-low) 100%);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      align-items: center;
+      justify-items: center;
+    }
+
+    .slide {
+      grid-area: 1 / 1;
+      width: 100%;
+      min-height: calc(100dvh - 6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-xl) clamp(4.5rem, 7vw, 6.5rem);
+    }
+
+    .slide.is-active {
+      display: flex;
+    }
+
+    .slide-inner {
+      width: 100%;
+      max-width: 1120px;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .slide-inner * {
+      min-width: 0;
+    }
+
+    /* Typography */
+    h1, h2, h3, p {
+      margin: 0;
+    }
+
+    .hero-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--display-size);
+      line-height: 1.15;
+      letter-spacing: 0;
+      color: var(--on-surface);
+      max-width: 24ch;
+    }
+
+    .hero-sub {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      color: var(--primary);
+      letter-spacing: 0;
+    }
+
+    .slide-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      line-height: 1.18;
+      letter-spacing: 0;
+      color: var(--on-surface);
+    }
+
+    .lede {
+      font-family: var(--font-body);
+      font-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.32rem);
+      line-height: 1.65;
+      color: var(--on-surface-variant);
+      max-width: 64ch;
+    }
+
+    .label-voice {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      letter-spacing: 0;
+      text-transform: none;
+      color: var(--on-surface-variant);
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Vitals Treatments */
+    .status-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-inline-start: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      box-shadow: var(--card-lift);
+    }
+
+    .status-card[data-status="ok"] {
+      border-inline-start-color: var(--tertiary);
+    }
+
+    .status-card[data-status="warn"] {
+      border-inline-start-color: var(--data-3);
+    }
+
+    .status-card[data-status="alert"] {
+      border-inline-start-color: var(--error);
+    }
+
+    .status-card[data-status="indigo"] {
+      border-inline-start-color: var(--data-4);
+    }
+
+    .plain-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--card-lift);
+    }
+
+    .callout-teal {
+      background: var(--primary-container);
+      border: var(--card-border);
+      border-inline-start: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      color: var(--on-primary-container);
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--chip-ok-bg);
+      color: var(--secondary);
+      letter-spacing: 0;
+      text-transform: none;
+      width: fit-content;
+    }
+
+    .chip[data-status="info"] {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .chip[data-status="warn"] {
+      background: var(--chip-warn-bg);
+      color: var(--on-surface);
+    }
+
+    .chip[data-status="alert"] {
+      background: var(--chip-alert-bg);
+      color: var(--error);
+    }
+
+    /* Slide-specific layouts */
+    .split-hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+      gap: var(--space-2xl);
+      align-items: center;
+    }
+
+    .split-balanced {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: center;
+    }
+
+    .split-wide-side {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-xl);
+      align-items: stretch;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .stack-sm {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .stack-md {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .stack-lg {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    /* Slide 2 Milestone Path */
+    .milestone-track {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: var(--space-md);
+      position: relative;
+      padding-top: var(--space-sm);
+    }
+
+    .milestone-item {
+      background: var(--background);
+      border: var(--card-border);
+      border-top: 3px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      box-shadow: var(--card-lift);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .milestone-item:nth-child(2) { border-top-color: var(--tertiary); }
+    .milestone-item:nth-child(3) { border-top-color: var(--data-3); }
+    .milestone-item:nth-child(4) { border-top-color: var(--data-4); }
+    .milestone-item:nth-child(5) { border-top-color: var(--primary); }
+
+    .milestone-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--on-surface);
+    }
+
+    .milestone-desc {
+      font-size: 0.95rem;
+      color: var(--on-surface-variant);
+      line-height: 1.45;
+    }
+
+    /* Slide 4 Benefits Grid */
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(205px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+
+    .benefit-tile {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      box-shadow: var(--card-lift);
+    }
+
+    .benefit-icon {
+      flex-shrink: 0;
+      width: 36px;
+      height: 36px;
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .benefit-tile.is-green .benefit-icon {
+      background: var(--chip-ok-bg);
+      color: var(--tertiary);
+    }
+
+    .benefit-tile.is-indigo .benefit-icon {
+      background: color-mix(in srgb, var(--data-4) 12%, var(--background));
+      color: var(--data-4);
+    }
+
+    .benefit-name {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--on-surface);
+      line-height: 1.3;
+    }
+
+    .benefit-detail {
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+      line-height: 1.4;
+    }
+
+    /* Calorie Comparison Bars */
+    .calorie-box {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      box-shadow: var(--card-lift);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .bar-row {
+      display: grid;
+      grid-template-columns: minmax(140px, 0.45fr) minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: center;
+    }
+
+    .bar-track {
+      height: 14px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-low);
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: var(--rounded-full);
+      transform-origin: right center;
+      transform: scaleX(0);
+    }
+
+    .bar-fill.is-run {
+      width: 100%;
+      background: var(--primary);
+    }
+
+    .bar-fill.is-pizza {
+      width: 83%;
+      background: var(--data-3);
+    }
+
+    .slide.is-active .bar-fill {
+      animation: growBar 900ms var(--ease-out) 320ms forwards;
+    }
+
+    @keyframes growBar {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+
+    /* Slide 5 Plate Diagram */
+    .plate-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .plate-svg {
+      width: min(320px, 100%);
+      height: auto;
+      overflow: visible;
+    }
+
+    .plate-slice {
+      stroke-dasharray: 333.01;
+      stroke-dashoffset: 333.01;
+    }
+
+    .slide.is-active .plate-slice-veg {
+      animation: drawVeg 950ms var(--ease-out) 200ms forwards;
+    }
+    .slide.is-active .plate-slice-prot {
+      animation: drawQuarter 750ms var(--ease-out) 450ms forwards;
+    }
+    .slide.is-active .plate-slice-carb {
+      animation: drawQuarter 750ms var(--ease-out) 650ms forwards;
+    }
+
+    @keyframes drawVeg {
+      to { stroke-dashoffset: 166.5; }
+    }
+
+    @keyframes drawQuarter {
+      to { stroke-dashoffset: 249.76; }
+    }
+
+    .plate-legend {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: var(--space-md);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--on-surface);
+    }
+
+    .legend-swatch {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+
+    /* Slide 6 Cortisol Cycle Flow */
+    .flow-diagram {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr);
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .flow-node {
+      background: var(--background);
+      border: var(--card-border);
+      border-top: 4px solid var(--data-4);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      text-align: center;
+      box-shadow: var(--card-lift);
+    }
+
+    .flow-node.is-cortisol {
+      border-top-color: var(--data-3);
+    }
+
+    .flow-node.is-eating {
+      border-top-color: var(--error);
+    }
+
+    .flow-arrow {
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .flow-arrow path {
+      stroke-dasharray: 40;
+      stroke-dashoffset: 40;
+    }
+
+    .slide.is-active .flow-arrow path {
+      animation: drawLine 600ms var(--ease-out) 450ms forwards;
+    }
+
+    /* Slide 7 Weight Numbers */
+    .stat-row {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+    }
+
+    .stat-pill {
+      display: inline-flex;
+      flex-direction: column;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+    }
+
+    .stat-num {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: 1.5rem;
+      line-height: 1.1;
+      color: var(--on-surface);
+    }
+
+    /* Slide 8 Animated Journey Line Chart */
+    .chart-panel {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--card-lift);
+    }
+
+    .chart-svg {
+      width: 100%;
+      height: auto;
+      min-height: 230px;
+      display: block;
+    }
+
+    .journey-path {
+      stroke-dasharray: 1200;
+      stroke-dashoffset: 1200;
+    }
+
+    .trend-path {
+      stroke-dasharray: 900;
+      stroke-dashoffset: 900;
+    }
+
+    .slide.is-active .journey-path {
+      animation: drawLine 1450ms var(--ease-out) 250ms forwards;
+    }
+
+    .slide.is-active .trend-path {
+      animation: drawLine 1100ms var(--ease-out) 600ms forwards;
+    }
+
+    .chart-dot {
+      opacity: 0;
+      transform-box: fill-box;
+      transform-origin: center;
+      transform: scale(0.5);
+    }
+
+    .slide.is-active .chart-dot {
+      animation: popDot 420ms var(--ease-out) 1250ms forwards;
+    }
+
+    @keyframes drawLine {
+      to { stroke-dashoffset: 0; }
+    }
+
+    @keyframes popDot {
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    /* Slide 1 & Slide 3 & Slide 9 SVG animations */
+    .svg-draw {
+      stroke-dasharray: 500;
+      stroke-dashoffset: 500;
+    }
+
+    .slide.is-active .svg-draw {
+      animation: drawLine 1200ms var(--ease-out) 240ms forwards;
+    }
+
+    .hub-svg {
+      width: 100%;
+      max-width: 390px;
+      height: auto;
+      margin: 0 auto;
+      display: block;
+    }
+
+    /* Closing Quote (Slide 9) */
+    .closing-quote {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: clamp(1.5rem, 1.15rem + 1.5vw, 2.25rem);
+      line-height: 1.32;
+      color: var(--on-surface);
+      max-width: 32ch;
+    }
+
+    /* Sources (Slide 10) */
+    .sources-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-md);
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .source-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-inline-start: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      box-shadow: var(--card-lift);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .source-name {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--on-surface);
+    }
+
+    .source-role {
+      font-size: 0.98rem;
+      color: var(--on-surface-variant);
+      line-height: 1.5;
+    }
+
+    /* Entrance Stagger Animations */
+    .anim-item {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+
+    .slide.is-active .anim-item {
+      animation: fadeSlideUp var(--dur-long) var(--ease-out) var(--delay, 0ms) forwards;
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Simple Arrow Navigation Controls ONLY */
+    .nav-arrow {
+      position: fixed;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 48px;
+      height: 48px;
+      border-radius: var(--rounded-full);
+      border: var(--card-border);
+      background: var(--background);
+      color: var(--on-surface);
+      box-shadow: var(--card-lift);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 20;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out),
+                  opacity var(--dur-short) var(--ease-out);
+    }
+
+    .nav-arrow:hover {
+      background: var(--surface-container-low);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .nav-arrow:active {
+      background: var(--surface-container);
+    }
+
+    .nav-arrow:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .nav-arrow.is-hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .nav-prev {
+      right: var(--space-md);
+    }
+
+    .nav-next {
+      left: var(--space-md);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 900px) {
+      .split-hero,
+      .split-balanced,
+      .split-wide-side,
+      .grid-3,
+      .grid-4,
+      .milestone-track {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .flow-diagram {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .flow-arrow {
+        transform: rotate(-90deg);
+        padding: var(--space-xs) 0;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .slide {
+        padding: var(--space-lg) var(--space-md) 5.5rem var(--space-md);
+        align-items: flex-start;
+      }
+
+      .grid-2 {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .bar-row {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-xs);
+      }
+
+      .nav-arrow {
+        top: auto;
+        bottom: var(--space-md);
+        transform: none;
+      }
+
+      .nav-prev {
+        right: var(--space-md);
+      }
+
+      .nav-next {
+        left: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-delay: 0ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+
+      .anim-item {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+
+      .bar-fill {
+        transform: scaleX(1) !important;
+      }
+
+      .svg-draw,
+      .journey-path,
+      .trend-path,
+      .flow-arrow path {
+        stroke-dashoffset: 0 !important;
+      }
+
+      .plate-slice-veg {
+        stroke-dashoffset: 166.5 !important;
+      }
+
+      .plate-slice-prot,
+      .plate-slice-carb {
+        stroke-dashoffset: 249.76 !important;
+      }
+
+      .chart-dot {
+        opacity: 1 !important;
+        transform: scale(1) !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="deck">
+
+    <!-- שקופית 1: פתיחה -->
+    <section class="slide is-active" data-slide="0" aria-hidden="false">
+      <div class="slide-inner split-hero">
+        <div class="stack-lg">
+          <span class="chip anim-item" data-status="info" style="--delay: 40ms;">אורח חיים פעיל ובריא</span>
+          <h1 class="hero-title anim-item" style="--delay: 120ms;">
+            אורח חיים פעיל ובריא: מה שלמדתי על הגוף, הנפש והקשר ביניהם
+          </h1>
+          <p class="hero-sub anim-item" style="--delay: 220ms;">נוי, כיתה י"א 5</p>
+        </div>
+
+        <div class="plain-card anim-item" style="--delay: 260ms;" aria-hidden="true">
+          <svg viewBox="0 0 320 260" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+            <rect x="16" y="34" width="288" height="192" rx="14" fill="var(--surface-container-low)"/>
+            <line x1="36" y1="150" x2="284" y2="150" stroke="var(--outline-variant)" stroke-width="1.5"/>
+            <line x1="36" y1="100" x2="284" y2="100" stroke="var(--outline-variant)" stroke-width="1.5"/>
+            <rect x="36" y="88" width="248" height="68" rx="8" fill="var(--tertiary)" fill-opacity="0.12"/>
+            <path class="svg-draw" d="M 38 182 C 82 178, 102 126, 138 134 C 170 142, 188 104, 224 108 C 248 111, 265 86, 282 78"
+                  fill="none" stroke="var(--primary)" stroke-width="3.5" stroke-linecap="round"/>
+            <path class="svg-draw" d="M 38 164 C 86 154, 122 146, 160 128 C 200 110, 240 94, 282 88"
+                  fill="none" stroke="var(--tertiary)" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="6 6"/>
+            <circle class="chart-dot" cx="282" cy="78" r="6" fill="var(--primary)"/>
+            <circle class="chart-dot" cx="138" cy="134" r="5" fill="var(--tertiary)"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- שקופית 2: פתיחה אישית קצרה -->
+    <section class="slide" data-slide="1" aria-hidden="true">
+      <div class="slide-inner stack-lg">
+        <div class="stack-sm">
+          <span class="chip anim-item" data-status="info" style="--delay: 40ms;">הסיפור האישי שלי</span>
+          <h2 class="slide-title anim-item" style="--delay: 100ms;">לא סיפור על דיאטה, סיפור על חיים</h2>
+        </div>
+
+        <div class="callout-teal anim-item" style="--delay: 180ms;">
+          <p class="lede" style="color: var(--on-primary-container); max-width: 72ch;">
+            אני מתמודדת עם עודף משקל מגיל 7. במהלך השנים עברתי דרכים שונות: תכנית מכבי אקטיבי, קרוספיט, מכון אברהמסון, דיאטנית, וגם זריקות הרזיה. דרך כל אלה למדתי הרבה על מה זה באמת אורח חיים פעיל ובריא, ומה זה לא.
+          </p>
+        </div>
+
+        <div class="milestone-track">
+          <article class="milestone-item anim-item" style="--delay: 260ms;">
+            <span class="label-voice tabular">גיל 7 ואילך</span>
+            <h3 class="milestone-title">מכבי אקטיבי</h3>
+            <p class="milestone-desc">תכנית רב תחומית לכל המשפחה לשינוי הרגלי תזונה ותנועה.</p>
+          </article>
+
+          <article class="milestone-item anim-item" style="--delay: 340ms;">
+            <span class="label-voice">אימוני כוח</span>
+            <h3 class="milestone-title">קרוספיט חיפה</h3>
+            <p class="milestone-desc">אימון משותף כמשפחה שגילה לי את הכוח והמסוגלות של הגוף.</p>
+          </article>
+
+          <article class="milestone-item anim-item" style="--delay: 420ms;">
+            <span class="label-voice tabular">אוקטובר 2023</span>
+            <h3 class="milestone-title">מכון אברהמסון</h3>
+            <p class="milestone-desc">גמילה טבעית מסוכר ופחמימות ממכרות לצד התמודדות יומיומית.</p>
+          </article>
+
+          <article class="milestone-item anim-item" style="--delay: 500ms;">
+            <span class="label-voice">ליווי תזונתי</span>
+            <h3 class="milestone-title">דיאטנית</h3>
+            <p class="milestone-desc">למידת תזונה מאוזנת ללא איסורים והפרדה בין רעב פיזי לרגשי.</p>
+          </article>
+
+          <article class="milestone-item anim-item" style="--delay: 580ms;">
+            <span class="label-voice tabular">מינואר 2025</span>
+            <h3 class="milestone-title">זריקות הרזיה</h3>
+            <p class="milestone-desc">כלי עזר רפואי לשליטה ברעב, שמבהיר שאין תחליף לשינוי הרגלים.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- שקופית 3: מה זה בכלל "אורח חיים פעיל ובריא"? -->
+    <section class="slide" data-slide="2" aria-hidden="true">
+      <div class="slide-inner stack-lg">
+        <div class="stack-sm">
+          <h2 class="slide-title anim-item" style="--delay: 60ms;">מה זה בכלל "אורח חיים פעיל ובריא"?</h2>
+          <p class="lede anim-item" style="--delay: 140ms;">
+            זה לא דיאטה ולא להתאמן עד שמתמוטטים. זו מערכת של ארבעה מרכיבים שמחזקים זה את זה.
+          </p>
+        </div>
+
+        <div class="split-balanced">
+          <div class="plain-card anim-item" style="--delay: 200ms;" aria-hidden="true">
+            <svg class="hub-svg" viewBox="0 0 360 320" xmlns="http://www.w3.org/2000/svg">
+              <!-- Connecting lines -->
+              <line class="svg-draw" x1="180" y1="160" x2="88" y2="74" stroke="var(--primary)" stroke-width="2.5"/>
+              <line class="svg-draw" x1="180" y1="160" x2="272" y2="74" stroke="var(--tertiary)" stroke-width="2.5"/>
+              <line class="svg-draw" x1="180" y1="160" x2="88" y2="246" stroke="var(--data-4)" stroke-width="2.5"/>
+              <line class="svg-draw" x1="180" y1="160" x2="272" y2="246" stroke="var(--data-3)" stroke-width="2.5"/>
+
+              <!-- Outer soft ring -->
+              <circle class="svg-draw" cx="180" cy="160" r="108" fill="none" stroke="var(--outline-variant)" stroke-width="1.5" stroke-dasharray="5 5"/>
+
+              <!-- 4 Nodes -->
+              <rect x="26" y="42" width="124" height="58" rx="10" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="2"/>
+              <text x="88" y="76" text-anchor="middle" fill="var(--on-surface)" font-family="Heebo, sans-serif" font-weight="700" font-size="14">תזונה מאוזנת</text>
+
+              <rect x="210" y="42" width="124" height="58" rx="10" fill="var(--surface-container-low)" stroke="var(--tertiary)" stroke-width="2"/>
+              <text x="272" y="76" text-anchor="middle" fill="var(--on-surface)" font-family="Heebo, sans-serif" font-weight="700" font-size="14">פעילות גופנית</text>
+
+              <rect x="26" y="218" width="124" height="58" rx="10" fill="var(--surface-container-low)" stroke="var(--data-4)" stroke-width="2"/>
+              <text x="88" y="252" text-anchor="middle" fill="var(--on-surface)" font-family="Heebo, sans-serif" font-weight="700" font-size="14">שינה טובה</text>
+
+              <rect x="210" y="218" width="124" height="58" rx="10" fill="var(--surface-container-low)" stroke="var(--data-3)" stroke-width="2"/>
+              <text x="272" y="252" text-anchor="middle" fill="var(--on-surface)" font-family="Heebo, sans-serif" font-weight="700" font-size="14">טיפול בנפש</text>
+
+              <!-- Center Hub -->
+              <circle cx="180" cy="160" r="48" fill="var(--primary)"/>
+              <text x="180" y="156" text-anchor="middle" fill="var(--on-primary)" font-family="Heebo, sans-serif" font-weight="800" font-size="14">אורח חיים</text>
+              <text x="180" y="176" text-anchor="middle" fill="var(--on-primary)" font-family="Heebo, sans-serif" font-weight="800" font-size="14">פעיל ובריא</text>
+            </svg>
+          </div>
+
+          <div class="stack-md">
+            <div class="status-card anim-item" style="--delay: 260ms;">
+              <h3 class="milestone-title">תזונה מאוזנת</h3>
+              <p class="milestone-desc">לספק לגוף את כל אבות המזון ללא קיצוניות וללא תחושת מחסור.</p>
+            </div>
+            <div class="status-card anim-item" data-status="ok" style="--delay: 340ms;">
+              <h3 class="milestone-title">פעילות גופנית סדירה</h3>
+              <p class="milestone-desc">תנועה קבועה ומהנה שמחזקת את הגוף, השגרה והביטחון העצמי.</p>
+            </div>
+            <div class="status-card anim-item" data-status="indigo" style="--delay: 420ms;">
+              <h3 class="milestone-title">שינה טובה</h3>
+              <p class="milestone-desc">שינה מספקת תומכת בריכוז, במצב הרוח ובוויסות הורמוני הרעב.</p>
+            </div>
+            <div class="status-card anim-item" data-status="warn" style="--delay: 500ms;">
+              <h3 class="milestone-title">טיפול בנפש</h3>
+              <p class="milestone-desc">התמודדות עם לחץ, רגשות וחרדה כבסיס לכל שינוי בריאותי.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- שקופית 4: פעילות גופנית: למה היא חשובה ומה היא לא עושה -->
+    <section class="slide" data-slide="3" aria-hidden="true">
+      <div class="slide-inner stack-md">
+        <div class="stack-sm">
+          <h2 class="slide-title anim-item" style="--delay: 40ms;">פעילות גופנית: למה היא חשובה ומה היא לא עושה</h2>
+          <p class="lede anim-item" style="--delay: 100ms;">
+            פעילות גופנית לא נועדה להרזות: ירידה במשקל קורית בעיקר דרך תזונה, אבל האימון מחולל פלאים לגוף ולנפש.
+          </p>
+        </div>
+
+        <div class="calorie-box anim-item" style="--delay: 160ms;">
+          <div class="bar-row">
+            <span class="label-voice" style="color: var(--on-surface);">חצי שעה ריצה</span>
+            <div class="bar-track" aria-hidden="true"><div class="bar-fill is-run"></div></div>
+            <span class="label-voice tabular" style="color: var(--primary);">כ 300 קלוריות</span>
+          </div>
+          <div class="bar-row">
+            <span class="label-voice" style="color: var(--on-surface);">פרוסת פיצה אחת</span>
+            <div class="bar-track" aria-hidden="true"><div class="bar-fill is-pizza"></div></div>
+            <span class="label-voice tabular" style="color: var(--data-3);">כ 250 קלוריות</span>
+          </div>
+        </div>
+
+        <div class="benefits-grid">
+          <div class="benefit-tile anim-item" style="--delay: 240ms;">
+            <span class="benefit-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+            </span>
+            <div>
+              <div class="benefit-name">מחזקת לב</div>
+              <div class="benefit-detail">מורידה לחץ דם ושומרת על מערכת הדם.</div>
+            </div>
+          </div>
+
+          <div class="benefit-tile is-green anim-item" style="--delay: 290ms;">
+            <span class="benefit-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6.5 6.5 11 11"/><path d="m21 21-1-1"/><path d="m3 3 1 1"/><path d="m18 22 4-4"/><path d="m2 6 4-4"/><path d="m3 10 7-7"/><path d="m14 21 7-7"/></svg>
+            </span>
+            <div>
+              <div class="benefit-name">בונה שרירים ועצמות</div>
+              <div class="benefit-detail">מחזקת מסת שריר ושלד בגיל ההתבגרות.</div>
+            </div>
+          </div>
+
+          <div class="benefit-tile anim-item" style="--delay: 340ms;">
+            <span class="benefit-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+            </span>
+            <div>
+              <div class="benefit-name">משפרת מצב רוח</div>
+              <div class="benefit-detail">משחררת אנדורפינים נגד עצב ולחץ.</div>
+            </div>
+          </div>
+
+          <div class="benefit-tile is-indigo anim-item" style="--delay: 390ms;">
+            <span class="benefit-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+            </span>
+            <div>
+              <div class="benefit-name">עוזרת לשינה</div>
+              <div class="benefit-detail">מאזנת עייפות, ריכוז והורמוני רעב.</div>
+            </div>
+          </div>
+
+          <div class="benefit-tile is-green anim-item" style="--delay: 440ms;">
+            <span class="benefit-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg>
+            </span>
+            <div>
+              <div class="benefit-name">נותנת ביטחון עצמי</div>
+              <div class="benefit-detail">הבנה שהגוף חזק ומסוגל לעמוד באתגרים.</div>
+            </div>
+          </div>
+
+          <div class="benefit-tile anim-item" style="--delay: 490ms;">
+            <span class="benefit-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            </span>
+            <div>
+              <div class="benefit-name">יוצרת שגרה</div>
+              <div class="benefit-detail">מסגרת קבועה שמייצבת את סדר היום.</div>
+            </div>
+          </div>
+
+          <div class="benefit-tile is-indigo anim-item" style="--delay: 540ms;">
+            <span class="benefit-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </span>
+            <div>
+              <div class="benefit-name">חברתית</div>
+              <div class="benefit-detail">אימון משותף מפיג בדידות ומעניק מוטיבציה.</div>
+            </div>
+          </div>
+        </div>
+
+        <blockquote class="callout-teal anim-item" style="margin: 0; --delay: 600ms;">
+          <p style="font-weight: 700; font-size: 1.12rem; line-height: 1.55;">
+            "בקרוספיט גיליתי שהגוף שלי חזק, שהוא יכול לעשות דברים שלא חשבתי שאני מסוגלת להם. גם עם עודף משקל."
+          </p>
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- שקופית 5: תזונה מאוזנת: לא דיאטה -->
+    <section class="slide" data-slide="4" aria-hidden="true">
+      <div class="slide-inner stack-lg">
+        <div class="stack-sm">
+          <span class="chip anim-item" style="--delay: 40ms;">תובנות מהדיאטנית ג'יזל דיאב מנסור</span>
+          <h2 class="slide-title anim-item" style="--delay: 100ms;">תזונה מאוזנת: לא דיאטה</h2>
+        </div>
+
+        <div class="split-balanced">
+          <div class="plain-card plate-wrap anim-item" style="--delay: 180ms;">
+            <span class="label-voice" style="color: var(--on-surface);">מודל הצלחת הבריאה</span>
+            <svg class="plate-svg" viewBox="0 0 260 260" xmlns="http://www.w3.org/2000/svg" aria-label="תרשים מודל הצלחת הבריאה: חצי ירקות ופירות, רבע חלבון, רבע פחמימות מורכבות">
+              <!-- Plate outer rim -->
+              <circle cx="130" cy="130" r="118" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="2"/>
+              <circle cx="130" cy="130" r="106" fill="var(--background)" stroke="var(--outline-variant)" stroke-width="1"/>
+
+              <!-- 50% Vegetables & Fruits (right half in RTL) -->
+              <circle class="plate-slice plate-slice-veg" cx="130" cy="130" r="53"
+                      fill="none" stroke="var(--tertiary)" stroke-width="104"
+                      transform="rotate(-90 130 130)"/>
+
+              <!-- 25% Protein (bottom-left) -->
+              <circle class="plate-slice plate-slice-prot" cx="130" cy="130" r="53"
+                      fill="none" stroke="var(--primary)" stroke-width="104"
+                      transform="rotate(90 130 130)"/>
+
+              <!-- 25% Complex Carbs (top-left) -->
+              <circle class="plate-slice plate-slice-carb" cx="130" cy="130" r="53"
+                      fill="none" stroke="var(--data-3)" stroke-width="104"
+                      transform="rotate(180 130 130)"/>
+
+              <!-- Dividing lines -->
+              <line x1="130" y1="24" x2="130" y2="236" stroke="var(--background)" stroke-width="4"/>
+              <line x1="24" y1="130" x2="130" y2="130" stroke="var(--background)" stroke-width="4"/>
+
+              <!-- Direct labels inside sectors -->
+              <text x="176" y="124" text-anchor="middle" fill="var(--background)" font-family="Heebo, sans-serif" font-weight="800" font-size="15">חצי צלחת</text>
+              <text x="176" y="144" text-anchor="middle" fill="var(--background)" font-family="Heebo, sans-serif" font-weight="600" font-size="13">ירקות ופירות</text>
+
+              <text x="84" y="166" text-anchor="middle" fill="var(--background)" font-family="Heebo, sans-serif" font-weight="800" font-size="14">רבע</text>
+              <text x="84" y="184" text-anchor="middle" fill="var(--background)" font-family="Heebo, sans-serif" font-weight="600" font-size="12.5">חלבון</text>
+
+              <text x="84" y="86" text-anchor="middle" fill="var(--background)" font-family="Heebo, sans-serif" font-weight="800" font-size="14">רבע</text>
+              <text x="84" y="104" text-anchor="middle" fill="var(--background)" font-family="Heebo, sans-serif" font-weight="600" font-size="11.5">פחמימות מורכבות</text>
+            </svg>
+
+            <div class="plate-legend">
+              <span class="legend-item"><span class="legend-swatch" style="background: var(--tertiary);"></span>ירקות ופירות (50%)</span>
+              <span class="legend-item"><span class="legend-swatch" style="background: var(--primary);"></span>חלבון (25%)</span>
+              <span class="legend-item"><span class="legend-swatch" style="background: var(--data-3);"></span>פחמימות מורכבות (25%)</span>
+            </div>
+          </div>
+
+          <div class="stack-md">
+            <div class="status-card anim-item" data-status="ok" style="--delay: 260ms;">
+              <h3 class="milestone-title">אין מזונות "אסורים"</h3>
+              <p class="milestone-desc">ברגע שמסמנים מזון כאסור, הראש רק רוצה אותו יותר. הגישה הנכונה היא לאכול מכל דבר בכמות מתאימה.</p>
+            </div>
+
+            <div class="status-card anim-item" style="--delay: 360ms;">
+              <h3 class="milestone-title">להקשיב לרעב האמיתי</h3>
+              <p class="milestone-desc">ללמוד להבדיל מתי הגוף באמת רעב ומתי אוכלים מסיבות אחרות כמו שעמום, עצב או לחץ.</p>
+            </div>
+
+            <div class="status-card anim-item" data-status="warn" style="--delay: 460ms;">
+              <h3 class="milestone-title">דלק מלא לגוף</h3>
+              <p class="milestone-desc">שילוב של פחמימות מורכבות לאנרגיה, חלבונים לבניית שריר, שומנים בריאים למוח, ויטמינים, מינרלים ומים.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- שקופית 6: הקשר בין נפש לגוף -->
+    <section class="slide" data-slide="5" aria-hidden="true">
+      <div class="slide-inner stack-lg">
+        <div class="stack-sm">
+          <h2 class="slide-title anim-item" style="--delay: 40ms;">הקשר בין נפש לגוף</h2>
+          <p class="lede anim-item" style="--delay: 100ms;">
+            אוכל הוא לא רק מזון. ברגעי עצב וחוסר יציבות, אוכל הופך לעוגן רגשי שמעניק תחושת ביטחון רגעית.
+          </p>
+        </div>
+
+        <div class="flow-diagram anim-item" style="--delay: 180ms;">
+          <div class="flow-node">
+            <span class="label-voice">שלב 1</span>
+            <h3 class="milestone-title">לחץ, חרדה או עצב</h3>
+            <p class="milestone-desc">מצב נפשי מתוח ואירועים שמפרים את השגרה.</p>
+          </div>
+
+          <div class="flow-arrow" aria-hidden="true">
+            <svg width="36" height="24" viewBox="0 0 36 24" fill="none">
+              <path d="M32 12H4M4 12L12 5M4 12L12 19" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+
+          <div class="flow-node is-cortisol">
+            <span class="label-voice">שלב 2</span>
+            <h3 class="milestone-title">הפרשת קורטיזול</h3>
+            <p class="milestone-desc">הגוף משחרר הורמון דחק בניסיון להרגיע את עצמו.</p>
+          </div>
+
+          <div class="flow-arrow" aria-hidden="true">
+            <svg width="36" height="24" viewBox="0 0 36 24" fill="none">
+              <path d="M32 12H4M4 12L12 5M4 12L12 19" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+
+          <div class="flow-node is-eating">
+            <span class="label-voice">שלב 3</span>
+            <h3 class="milestone-title">אכילה רגשית</h3>
+            <p class="milestone-desc">דחף ביולוגי למתוק ושומני וצורך גובר בסוכר.</p>
+          </div>
+        </div>
+
+        <div class="callout-teal anim-item" style="--delay: 300ms;">
+          <p style="font-family: var(--font-headline); font-weight: 800; font-size: 1.35rem;">
+            זה לא חולשה, זה ביולוגיה.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <div class="status-card anim-item" data-status="warn" style="--delay: 380ms;">
+            <h3 class="milestone-title">התמכרות לסוכר</h3>
+            <p class="milestone-desc">הגוף מתרגל לסוכר ודורש עוד, והפסקה מלווה בכאבי ראש, עייפות ועצבנות.</p>
+          </div>
+
+          <div class="status-card anim-item" data-status="indigo" style="--delay: 460ms;">
+            <h3 class="milestone-title">אבל בגיל 5 והקורונה</h3>
+            <p class="milestone-desc">פרידה מסבתא ודוד בגיל 5 הובילה להשמנה זוחלת, והסגרים בקורונה חיזקו את האכילה הרגשית.</p>
+          </div>
+
+          <div class="status-card anim-item" data-status="alert" style="--delay: 540ms;">
+            <h3 class="milestone-title">מלחמה ואובדן שגרה</h3>
+            <p class="milestone-desc">במלחמת חרבות ברזל האימונים פסקו ביום אחד והלחץ החזיר את האכילה הרגשית.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- שקופית 7: אין קיצורי דרך -->
+    <section class="slide" data-slide="6" aria-hidden="true">
+      <div class="slide-inner stack-lg">
+        <div class="stack-sm">
+          <h2 class="slide-title anim-item" style="--delay: 40ms;">אין קיצורי דרך</h2>
+          <p class="lede anim-item" style="--delay: 100ms;">
+            זריקות הרזיה (<bdi dir="ltr">Ozempic</bdi>, <bdi dir="ltr">Wegovy</bdi>) מחקות את ההורמון <bdi dir="ltr">GLP-1</bdi> ועוזרות לשליטה ברעב, אבל אינן מחליפות שינוי הרגלים או טיפול ברגשות.
+          </p>
+        </div>
+
+        <div class="grid-2">
+          <article class="status-card anim-item" style="--delay: 200ms;">
+            <div class="stack-sm">
+              <span class="chip" data-status="info">דוגמה משפחתית: אמא (<bdi dir="ltr">Ozempic</bdi>)</span>
+              <div class="stat-row">
+                <div class="stat-pill">
+                  <span class="label-voice">התחלה</span>
+                  <span class="stat-num tabular">125 ק"ג</span>
+                </div>
+                <span style="color: var(--tertiary); font-weight: 800;" aria-hidden="true">&#8592;</span>
+                <div class="stat-pill">
+                  <span class="label-voice">נקודת שפל</span>
+                  <span class="stat-num tabular" style="color: var(--tertiary);">76 ק"ג</span>
+                </div>
+                <span style="color: var(--data-3); font-weight: 800;" aria-hidden="true">&#8592;</span>
+                <div class="stat-pill">
+                  <span class="label-voice">כיום</span>
+                  <span class="stat-num tabular" style="color: var(--primary);">95 ק"ג</span>
+                </div>
+              </div>
+              <p class="milestone-desc">ירידה משמעותית במשקל לאורך 5 שנים, לצד תנודות טבעיות ותופעות לוואי קשות כמו בחילות, הקאות, כאבי בטן ועייפות.</p>
+            </div>
+          </article>
+
+          <article class="status-card anim-item" data-status="warn" style="--delay: 300ms;">
+            <div class="stack-sm">
+              <span class="chip" data-status="warn">הניסיון שלי: נוי (<bdi dir="ltr">Wegovy</bdi>, 2025)</span>
+              <h3 class="milestone-title">תחושת קלילות מול מציאות מורכבת</h3>
+              <p class="milestone-desc">בעקבות הלחץ הביטחוני ב 2024 ו 2025 התחלתי טיפול בינואר 2025. הירידה במשקל נתנה תחושה של חופש, אבל לוותה בתופעות לוואי קשות והראתה שההרגלים הישנים חוזרים בלי עבודה עמוקה.</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="grid-2">
+          <div class="status-card anim-item" data-status="alert" style="--delay: 400ms;">
+            <h3 class="milestone-title">מה הזריקות לא עושות</h3>
+            <p class="milestone-desc">הן לא משנות את הרגלי האכילה מהיסוד, לא מרגיעות לחץ נפשי ולא פותרות אכילה רגשית.</p>
+          </div>
+
+          <div class="callout-teal anim-item" style="display: flex; align-items: center; --delay: 480ms;">
+            <p style="font-family: var(--font-headline); font-weight: 800; font-size: 1.55rem;">
+              "אין קיצורי דרך."
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- שקופית 8: אורח חיים פעיל ובריא זה מסע, לא יעד -->
+    <section class="slide" data-slide="7" aria-hidden="true">
+      <div class="slide-inner stack-lg">
+        <div class="stack-sm">
+          <h2 class="slide-title anim-item" style="--delay: 40ms;">אורח חיים פעיל ובריא זה מסע, לא יעד</h2>
+          <p class="lede anim-item" style="--delay: 100ms;">
+            ההתקדמות לעולם אינה קו ישר. יש עליות וירידות, והאתגר הוא להמשיך גם כשנופלים, כשכל אחד מוצא את הדרך המתאימה לו.
+          </p>
+        </div>
+
+        <div class="chart-panel anim-item" style="--delay: 180ms;">
+          <svg class="chart-svg" viewBox="0 0 760 250" xmlns="http://www.w3.org/2000/svg" aria-label="גרף עליות וירידות עם מגמה כללית עולה">
+            <!-- Healthy growth zone band -->
+            <polygon points="40,210 720,40 720,105 40,235" fill="var(--tertiary)" fill-opacity="0.1"/>
+
+            <!-- Horizontal gridlines only -->
+            <line x1="40" y1="50" x2="720" y2="50" stroke="var(--outline-variant)" stroke-width="1"/>
+            <line x1="40" y1="100" x2="720" y2="100" stroke="var(--outline-variant)" stroke-width="1"/>
+            <line x1="40" y1="150" x2="720" y2="150" stroke="var(--outline-variant)" stroke-width="1"/>
+            <line x1="40" y1="200" x2="720" y2="200" stroke="var(--outline-variant)" stroke-width="1"/>
+
+            <!-- Overall rising trendline -->
+            <path class="trend-path" d="M 48 202 L 710 56" fill="none" stroke="var(--tertiary)" stroke-width="2.5" stroke-dasharray="8 6" stroke-linecap="round"/>
+
+            <!-- Ups & downs journey line -->
+            <path class="journey-path" d="M 48 206 C 95 198, 118 148, 154 152 C 190 156, 208 188, 245 178 C 282 168, 310 112, 355 116 C 392 120, 412 160, 448 145 C 485 130, 520 76, 562 84 C 600 91, 616 112, 650 88 C 676 70, 695 54, 712 46"
+                  fill="none" stroke="var(--primary)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+            <!-- Milestone dots & direct labels -->
+            <circle class="chart-dot" cx="48" cy="206" r="5" fill="var(--primary)"/>
+            <circle class="chart-dot" cx="245" cy="178" r="5" fill="var(--data-3)"/>
+            <circle class="chart-dot" cx="448" cy="145" r="5" fill="var(--data-3)"/>
+            <circle class="chart-dot" cx="712" cy="46" r="6.5" fill="var(--tertiary)"/>
+
+            <text x="68" y="232" text-anchor="middle" fill="var(--on-surface-variant)" font-family="Heebo, sans-serif" font-weight="600" font-size="13">נקודת התחלה</text>
+            <text x="245" y="200" text-anchor="middle" fill="var(--on-surface-variant)" font-family="Heebo, sans-serif" font-weight="600" font-size="13">נפילות ולחץ</text>
+            <text x="448" y="172" text-anchor="middle" fill="var(--on-surface-variant)" font-family="Heebo, sans-serif" font-weight="600" font-size="13">למידה מחדש</text>
+            <text x="665" y="34" text-anchor="middle" fill="var(--tertiary)" font-family="Heebo, sans-serif" font-weight="700" font-size="14">מגמה כללית עולה</text>
+          </svg>
+        </div>
+
+        <div class="grid-3">
+          <div class="status-card anim-item" data-status="ok" style="--delay: 300ms;">
+            <h3 class="milestone-title">הדרך של אבא</h3>
+            <p class="milestone-desc">תזונה טבעית, ליווי נטורופתי ותזונתי במשך 12 שנים, ופעילות גופנית סדירה של ריצות, הליכות ואימוני כוח.</p>
+          </div>
+
+          <div class="status-card anim-item" style="--delay: 380ms;">
+            <h3 class="milestone-title">הדרך של אמא</h3>
+            <p class="milestone-desc">התמדה בטיפול רפואי בעזרת זריקות הרזיה ושינוי הרגלים מתמשך גם ברגעי עלייה.</p>
+          </div>
+
+          <div class="status-card anim-item" data-status="indigo" style="--delay: 460ms;">
+            <h3 class="milestone-title">הדרך שלי (נוי)</h3>
+            <p class="milestone-desc">שילוב מותאם של תזונה מאוזנת, פעילות גופנית מהנה, ליווי נפשי ותמיכה משפחתית ורפואית.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- שקופית 9: סיכום ומסר -->
+    <section class="slide" data-slide="8" aria-hidden="true">
+      <div class="slide-inner stack-lg">
+        <span class="chip anim-item" style="--delay: 40ms;">סיכום ומסר</span>
+
+        <div class="callout-teal anim-item" style="--delay: 140ms;">
+          <blockquote class="closing-quote" style="margin: 0; color: var(--on-primary-container);">
+            "אורח חיים פעיל ובריא זה לא להיות מושלמת. זה להמשיך לנסות. כל צעד קטן קדימה שווה. תהיו סבלניים עם עצמכם."
+          </blockquote>
+        </div>
+
+        <div class="grid-3">
+          <div class="status-card anim-item" data-status="ok" style="--delay: 260ms;">
+            <h3 class="milestone-title">תנועה לשם בריאות</h3>
+            <p class="milestone-desc">פעילות גופנית שומרת על הלב, השרירים, השינה והמצב הנפשי, ולא נועדה להעניש על אוכל.</p>
+          </div>
+
+          <div class="status-card anim-item" style="--delay: 340ms;">
+            <h3 class="milestone-title">איזון לאורך זמן</h3>
+            <p class="milestone-desc">אין צורך בדיאטות קיצוניות. השינוי האמיתי נבנה מצעדים קטנים ומהרגלים בריאים שנשארים.</p>
+          </div>
+
+          <div class="status-card anim-item" data-status="indigo" style="--delay: 420ms;">
+            <h3 class="milestone-title">גוף ונפש יחד</h3>
+            <p class="milestone-desc">אי אפשר לטפל בגוף בלי לטפל בנפש. ליפול ולקום זה חלק טבעי מהמסע.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- שקופית 10: מקורות -->
+    <section class="slide" data-slide="9" aria-hidden="true">
+      <div class="slide-inner stack-lg">
+        <div class="stack-sm">
+          <h2 class="slide-title anim-item" style="--delay: 40ms;">מקורות</h2>
+          <p class="lede anim-item" style="--delay: 100ms;">
+            אנשי המקצוע והמסגרות שליוו את התהליך והידע המוצג בעבודה זו.
+          </p>
+        </div>
+
+        <ul class="sources-list">
+          <li class="source-card anim-item" style="--delay: 180ms;">
+            <span class="source-name">מכבי אקטיבי</span>
+            <span class="source-role">תכנית קופת חולים מכבי לילדים, נוער והורים לשינוי אורח חיים, תזונה ופעילות גופנית.</span>
+          </li>
+
+          <li class="source-card anim-item" style="--delay: 250ms; border-inline-start-color: var(--tertiary);">
+            <span class="source-name">קרוספיט חיפה (יפתח שוע)</span>
+            <span class="source-role">מאמן ראשי ובעלים, מסגרת אימוני הכוח הקבוצתיים והמשפחתיים.</span>
+          </li>
+
+          <li class="source-card anim-item" style="--delay: 320ms; border-inline-start-color: var(--data-3);">
+            <span class="source-name">מכון אברהמסון</span>
+            <span class="source-role">תכנית טבעית לגמילה מהתמכרות לסוכר ולפחמימות ממכרות.</span>
+          </li>
+
+          <li class="source-card anim-item" style="--delay: 390ms;">
+            <span class="source-name">ג'יזל דיאב מנסור</span>
+            <span class="source-role">דיאטנית ילדים ומתבגרים בקופת חולים מכבי, ליווי תזונתי מאוזן.</span>
+          </li>
+
+          <li class="source-card anim-item" style="--delay: 460ms; border-inline-start-color: var(--data-4);">
+            <span class="source-name">פרופ' דב טיאוסנו</span>
+            <span class="source-role">אנדוקרינולוג ילדים, ביקורת רפואית ומעקב בריאותי.</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Simple Arrows Only Navigation -->
+  <button type="button" id="btn-prev" class="nav-arrow nav-prev is-hidden" onclick="prevSlide()" aria-label="אחורה">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </button>
+
+  <button type="button" id="btn-next" class="nav-arrow nav-next" onclick="nextSlide()" aria-label="קדימה">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="15 18 9 12 15 6"></polyline>
+    </svg>
+  </button>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    let currentSlide = 0;
+
+    function updateNavigation() {
+      const prevBtn = document.getElementById('btn-prev');
+      const nextBtn = document.getElementById('btn-next');
+      if (prevBtn) {
+        if (currentSlide === 0) {
+          prevBtn.classList.add('is-hidden');
+          prevBtn.disabled = true;
+        } else {
+          prevBtn.classList.remove('is-hidden');
+          prevBtn.disabled = false;
+        }
+      }
+      if (nextBtn) {
+        if (currentSlide >= slides.length - 1) {
+          nextBtn.classList.add('is-hidden');
+          nextBtn.disabled = true;
+        } else {
+          nextBtn.classList.remove('is-hidden');
+          nextBtn.disabled = false;
+        }
+      }
+    }
+
+    function showSlide(targetIndex) {
+      if (!slides.length) return;
+      const clamped = Math.max(0, Math.min(targetIndex, slides.length - 1));
+      currentSlide = clamped;
+
+      slides.forEach((slide, idx) => {
+        if (idx === clamped) {
+          slide.classList.remove('is-active');
+          void slide.offsetWidth;
+          slide.classList.add('is-active');
+          slide.setAttribute('aria-hidden', 'false');
+        } else {
+          slide.classList.remove('is-active');
+          slide.setAttribute('aria-hidden', 'true');
+        }
+      });
+
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      updateNavigation();
+    }
+
+    function nextSlide() {
+      if (currentSlide < slides.length - 1) {
+        showSlide(currentSlide + 1);
+      }
+    }
+
+    function prevSlide() {
+      if (currentSlide > 0) {
+        showSlide(currentSlide - 1);
+      }
+    }
+
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        nextSlide();
+      } else if (event.key === 'ArrowRight') {
+        event.preventDefault();
+        prevSlide();
+      }
+    });
+
+    let touchStartX = null;
+    document.addEventListener('touchstart', function (event) {
+      if (event.changedTouches && event.changedTouches.length) {
+        touchStartX = event.changedTouches[0].screenX;
+      }
+    }, { passive: true });
+
+    document.addEventListener('touchend', function (event) {
+      if (touchStartX === null || !event.changedTouches || !event.changedTouches.length) return;
+      const deltaX = event.changedTouches[0].screenX - touchStartX;
+      touchStartX = null;
+      if (Math.abs(deltaX) < 55) return;
+      if (deltaX > 0) {
+        nextSlide();
+      } else {
+        prevSlide();
+      }
+    }, { passive: true });
+
+    updateNavigation();
+  </script>
+</body>
+</html>
